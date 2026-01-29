@@ -1,0 +1,8 @@
+{
+  "name": "Gemma 15 App",
+  "description": "A modern, mobile-first PWA for a 15th birthday party with guest management, real-time chat, photo sharing, and Spotify suggestions.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
