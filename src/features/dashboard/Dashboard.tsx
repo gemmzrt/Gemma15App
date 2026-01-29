@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useAuth } from '@/features/auth/useAuth';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabaseClient';
 import { motion } from 'framer-motion';
-import { Calendar, Music, Image as ImageIcon, MessageSquare, User, MapPin } from 'lucide-react';
+import { Music, Image as ImageIcon, MessageSquare, User, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ProfileForm from '@/features/profile/ProfileForm';
 import { Button } from '@/components/ui/Button';

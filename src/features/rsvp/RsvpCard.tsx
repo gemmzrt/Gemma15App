@@ -1,8 +1,6 @@
-import React from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '@/features/auth/useAuth';
-import { Button } from '@/components/ui/Button';
 import { Check, X, HelpCircle, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 

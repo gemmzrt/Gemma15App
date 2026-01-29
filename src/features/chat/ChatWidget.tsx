@@ -48,8 +48,8 @@ export default function ChatWidget() {
                 schema: 'public', 
                 table: 'chat_messages',
                 filter: 'status=eq.VISIBLE'
-            }, (payload) => {
-                // Optimistically fetch new profile info or just Invalidate
+            }, () => {
+                // Payload was unused, removed to fix lint error
                 queryClient.invalidateQueries({ queryKey: ['chat'] });
             })
             .subscribe();

@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { supabase } from '@/lib/supabaseClient';
 import { Button } from '@/components/ui/Button';
 import { motion } from 'framer-motion';
-import { Gift, Lock, Mail, ArrowRight, Loader2 } from 'lucide-react';
+import { Gift, Lock, Mail, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 // Zod Schemas
@@ -25,9 +25,6 @@ export default function AuthPage() {
   const handleCodeSubmit = async (data: { code: string }) => {
     setIsLoading(true);
     setErrorMsg('');
-    // Optional: Pre-validate code exists? No, do it at claim time to avoid leaking valid codes easily.
-    // Just simple check or trusting simplicity. 
-    // Let's just move to Email.
     setInviteCode(data.code.toUpperCase());
     setStep('EMAIL');
     setIsLoading(false);
@@ -61,7 +58,6 @@ export default function AuthPage() {
       return;
     }
 
-    // Auth Successful. Now Claim Code.
     try {
       const { data: rpcData, error: rpcError } = await supabase.rpc('claim_invite_code', {
         p_code: inviteCode,
@@ -69,21 +65,17 @@ export default function AuthPage() {
 
       if (rpcError) throw rpcError;
       
-      // Type assertion for RPC response
       const response = rpcData as { success: boolean; error?: string };
 
       if (!response.success) {
-        // If code invalid/used but auth worked, user is logged in but without profile linked to invite
-        // Handle gracefully: maybe they are an admin or re-logging in
         if (response.error === 'Code already used') {
-            // Check if it was THIS user
             navigate('/');
             return;
         }
         setErrorMsg(response.error || 'Error reclamando código');
-        await supabase.auth.signOut(); // Force logout so they try again
+        await supabase.auth.signOut(); 
       } else {
-        navigate('/'); // Go to home (will redirect to profile setup)
+        navigate('/'); 
       }
     } catch (err) {
       console.error(err);

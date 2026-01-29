@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/Button';
-import { Loader2, Check, X, Trash } from 'lucide-react';
+import { Loader2, Check, X } from 'lucide-react';
 
 export default function AdminDashboard() {
   const [tab, setTab] = useState<'INVITES' | 'GUESTS' | 'MODERATION'>('GUESTS');
